@@ -277,6 +277,17 @@
       "icon": "https://static.refly.ai/icons/providers/jina-ai.png"
     },
     {
+      "name": "AssetFeed",
+      "providerKey": "openai",
+      "baseUrl": "https://api.assetfeed.com/api/v1/models",
+      "description": {
+        "en": "AssetFeed embedding model assetfeed/assetfeed-embed-v1 through an OpenAI-compatible API. Vectors have 1024, 512 or 256 dimensions; set the batch size to 64 or lower.",
+        "zh-CN": "AssetFeed 向量嵌入模型 assetfeed/assetfeed-embed-v1，兼容 OpenAI 的 API。向量维度为 1024、512 或 256；批量大小请设为 64 或更小。"
+      },
+      "categories": ["embedding"],
+      "documentation": "https://assetfeed.com/models/embeddings"
+    },
+    {
       "name": "Minimax",
       "providerKey": "openai",
       "baseUrl": "https://api.minimax.chat/v1",
