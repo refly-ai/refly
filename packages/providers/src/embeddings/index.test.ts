@@ -51,4 +51,36 @@ describe('getEmbeddings with an OpenAI-compatible preset', () => {
 
     expect(urls[0]).toBe('https://api.assetfeed.com/api/v1/models/embeddings');
   });
+
+  it('defaults the AssetFeed preset to 64 inputs per request and keeps an explicit batchSize', async () => {
+    const sizes: number[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation((async (_url: any, init: any) => {
+      const body = JSON.parse(init.body);
+      sizes.push(body.input.length);
+      return new Response(
+        JSON.stringify({
+          data: body.input.map((_: string, index: number) => ({
+            index,
+            embedding: [0.1],
+            object: 'embedding',
+          })),
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      );
+    }) as typeof fetch);
+    const provider = {
+      providerKey: 'openai',
+      apiKey: 'k',
+      baseUrl: 'https://api.assetfeed.com/api/v1/models',
+    } as any;
+    const docs = Array.from({ length: 100 }, (_, i) => `doc ${i}`);
+    const model = 'assetfeed/assetfeed-embed-v1';
+
+    await getEmbeddings(provider, { modelId: model } as any).embedDocuments(docs);
+    expect(sizes).toEqual([64, 36]);
+
+    sizes.length = 0;
+    await getEmbeddings(provider, { modelId: model, batchSize: 50 } as any).embedDocuments(docs);
+    expect(sizes).toEqual([50, 50]);
+  });
 });
