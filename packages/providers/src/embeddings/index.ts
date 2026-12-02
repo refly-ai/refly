@@ -29,6 +29,8 @@ export const getEmbeddings = (
         batchSize: config.batchSize,
         dimensions: config.dimensions,
         apiKey: provider.apiKey,
+        // Lets OpenAI-compatible presets (catalog entries with providerKey "openai") reach their own endpoint.
+        configuration: provider.baseUrl ? { baseURL: provider.baseUrl } : undefined,
       });
       break;
     case 'jina':
