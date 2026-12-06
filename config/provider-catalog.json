@@ -109,6 +109,18 @@
       "icon": "https://static.refly.ai/icons/providers/openrouter.png"
     },
     {
+      "name": "MartLLM",
+      "providerKey": "openai",
+      "baseUrl": "https://api.martllm.com/v1",
+      "description": {
+        "en": "MartLLM is an OpenAI-compatible LLM API marketplace. One API key reaches GPT, Claude, Gemini, DeepSeek, GLM, Qwen, Kimi and more, prepaid with no subscription.",
+        "zh-CN": "MartLLM 是兼容 OpenAI 的大模型 API 市场，一个 API 密钥即可调用 GPT、Claude、Gemini、DeepSeek、GLM、Qwen、Kimi 等模型，预付费、无订阅。"
+      },
+      "categories": ["llm"],
+      "documentation": "https://martllm.com/docs/quickstart",
+      "icon": "https://martllm.com/apple-icon"
+    },
+    {
       "name": "Hugging Face Inference",
       "providerKey": "openai",
       "baseUrl": "https://api-inference.huggingface.co",
