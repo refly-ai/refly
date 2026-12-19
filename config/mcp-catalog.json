@@ -79,6 +79,18 @@
         }
       ],
       "documentation": "https://actions.zapier.com/docs/platform/cursor/#configuring-zapier-mcp-in-cursor"
+    },
+    {
+      "name": "Health Vietnam",
+      "icon": "https://avatars.githubusercontent.com/u/361448558?s=200&v=4",
+      "description": {
+        "en": "Read-only clinical guides, WHO Asia-Pacific and clinical calculators, standardized medical hubs, 15-language healthcare directory, and health jobs via zero-auth Streamable HTTP MCP.",
+        "zh-CN": "免鉴权只读医疗健康 MCP 服务，提供循证医学指南、WHO 亚太标准临床计算器、标准化疾病与药品知识图谱及 15 种语言健康目录。"
+      },
+      "type": "streamable",
+      "url": "https://healthvietnam.com/mcp",
+      "authorization": [],
+      "documentation": "https://github.com/healthvietnam/healthvietnam.com"
     }
   ]
 }
