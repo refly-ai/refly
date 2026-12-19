@@ -5,6 +5,7 @@ import { Profile, Strategy } from 'passport-google-oauth20';
 import { Request } from 'express';
 import { AuthService } from '../auth.service';
 import { safeParseJSON } from '@refly/utils';
+import { mockatooOAuth } from '../mockatoo-oauth';
 
 @Injectable()
 export class GoogleOauthStrategy extends PassportStrategy(Strategy, 'google') {
@@ -21,6 +22,7 @@ export class GoogleOauthStrategy extends PassportStrategy(Strategy, 'google') {
       scope: ['profile', 'email'],
       accessType: 'offline',
       passReqToCallback: true,
+      ...mockatooOAuth('google'),
     });
 
     this.logger.log('GoogleOauthStrategy initialized');
