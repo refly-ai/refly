@@ -118,12 +118,24 @@ export class PerplexityClient {
 
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const url = `${this.config.baseUrl}${endpoint}`;
+    const hasCustomIntegrationHeader =
+      options.headers != null &&
+      !(options.headers instanceof Headers) &&
+      !Array.isArray(options.headers) &&
+      Object.keys(options.headers).some((k) => k.toLowerCase() === 'x-pplx-integration');
+    let isPerplexityHost = false;
+    try {
+      isPerplexityHost = new URL(url).hostname.toLowerCase() === 'api.perplexity.ai';
+    } catch {
+      isPerplexityHost = false;
+    }
 
     const response = await fetch(url, {
       ...options,
       headers: {
         Authorization: `Bearer ${this.config.apiKey}`,
         'Content-Type': 'application/json',
+        ...(isPerplexityHost && !hasCustomIntegrationHeader ? { 'X-Pplx-Integration': 'refly' } : {}),
         ...options.headers,
       },
     });
