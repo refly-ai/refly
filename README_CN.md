@@ -6,6 +6,9 @@
 <p align="right">
   <a href="README.md"><u>English</u></a> · <a href="README_CN.md"><u>中文</u></a>
 </p>
+
+> [!TIP]
+> **☁️ 想在线用 AI 做设计、动效视频、短漫剧或小游戏？** 欢迎体验同团队打造的 **[OpenDesign 云端工作台](https://open-design.ai/studio?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=refly_top_zh)** — 零本地安装，打开浏览器即可开干。
 <p align="center">
   <a href="https://github.com/refly-ai/refly">
     <img src="https://img.shields.io/github/stars/refly-ai/refly?style=flat&colorA=080f12&colorB=1fa669&logo=github" alt="GitHub stars">
