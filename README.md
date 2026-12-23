@@ -8,7 +8,7 @@
 </p>
 
 > [!TIP]
-> **☁️ Looking for an AI creative workspace for design, motion video & games?** Try **[OpenDesign Cloud](https://open-design.ai/studio?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=refly_top_en)** from the same team — zero local setup, run directly in your browser.
+> **☁️ Looking for an AI creative workspace for design, motion video & games?** Try **[OpenDesign Cloud](https://open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=refly_top_en)** from the same team — zero local setup, run directly in your browser.
 <p align="center">
   <a href="https://github.com/refly-ai/refly">
     <img src="https://img.shields.io/github/stars/refly-ai/refly?style=flat&colorA=080f12&colorB=1fa669&logo=github" alt="GitHub stars">
