@@ -335,6 +335,18 @@
       "categories": ["mediaGeneration"],
       "documentation": "https://fal.ai/docs",
       "icon": "https://static.refly.ai/icons/providers/fal.png"
+    },
+    {
+      "name": "Morse",
+      "providerKey": "openai",
+      "baseUrl": "https://inference.trymorse.ai/v1",
+      "description": {
+        "en": "Morse is a private, OpenAI-compatible API for open-weight models (DeepSeek, GLM, Qwen, Kimi and more), including uncensored and abliterated variants, with zero data retention.",
+        "zh-CN": "Morse 是注重隐私的 OpenAI 兼容 API，提供 DeepSeek、GLM、Qwen、Kimi 等开源权重模型（含无审查与 abliterated 版本），不保留任何请求数据。"
+      },
+      "categories": ["llm"],
+      "documentation": "https://trymorse.ai/inference/docs",
+      "icon": "https://trymorse.ai/icon-512-v2.png"
     }
   ]
 }
