@@ -7,6 +7,12 @@ import { OllamaEmbeddings } from './ollama';
 import { BaseProvider } from '../types';
 import { wrapEmbeddingsWithMonitoring } from '../monitoring/langfuse-wrapper';
 
+// Request limits of OpenAI-compatible presets, applied when the model config sets no batchSize
+// (OpenAIEmbeddings otherwise defaults to 512 inputs per request). Keyed by base URL.
+const PRESET_DEFAULT_BATCH_SIZE: Record<string, number> = {
+  'https://api.assetfeed.com/api/v1/models': 64,
+};
+
 export const getEmbeddings = (
   provider: BaseProvider,
   config: EmbeddingModelConfig,
@@ -26,9 +32,15 @@ export const getEmbeddings = (
     case 'openai':
       embeddings = new OpenAIEmbeddings({
         model: config.modelId,
-        batchSize: config.batchSize,
+        batchSize:
+          config.batchSize ??
+          (provider.baseUrl
+            ? PRESET_DEFAULT_BATCH_SIZE[provider.baseUrl.replace(/\/+$/, '')]
+            : undefined),
         dimensions: config.dimensions,
         apiKey: provider.apiKey,
+        // Lets OpenAI-compatible presets (catalog entries with providerKey "openai") reach their own endpoint.
+        configuration: provider.baseUrl ? { baseURL: provider.baseUrl } : undefined,
       });
       break;
     case 'jina':
