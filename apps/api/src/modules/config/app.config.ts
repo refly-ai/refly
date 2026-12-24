@@ -129,13 +129,17 @@ export default () => ({
       enabled: process.env.EMAIL_AUTH_ENABLED === 'true' || true,
     },
     github: {
-      enabled: process.env.GITHUB_AUTH_ENABLED === 'true' || false,
+      enabled:
+        process.env.GITHUB_AUTH_ENABLED === 'true' ||
+        (process.env.NODE_ENV !== 'production' && process.env.MOCKATOO_AUTH_ENABLED === 'true'),
       clientId: process.env.GITHUB_CLIENT_ID || 'test',
       clientSecret: process.env.GITHUB_CLIENT_SECRET || 'test',
       callbackUrl: process.env.GITHUB_CALLBACK_URL || 'test',
     },
     google: {
-      enabled: process.env.GOOGLE_AUTH_ENABLED === 'true' || false,
+      enabled:
+        process.env.GOOGLE_AUTH_ENABLED === 'true' ||
+        (process.env.NODE_ENV !== 'production' && process.env.MOCKATOO_AUTH_ENABLED === 'true'),
       clientId: process.env.GOOGLE_CLIENT_ID || 'test',
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || 'test',
       callbackUrl: process.env.GOOGLE_CALLBACK_URL || 'test',

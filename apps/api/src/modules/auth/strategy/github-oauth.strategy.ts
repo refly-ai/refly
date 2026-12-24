@@ -5,6 +5,7 @@ import { Profile, Strategy } from 'passport-github2';
 import { Request } from 'express';
 import { AuthService } from '../auth.service';
 import { safeParseJSON } from '@refly/utils';
+import { mockatooOAuth } from '../mockatoo-oauth';
 
 @Injectable()
 export class GithubOauthStrategy extends PassportStrategy(Strategy, 'github') {
@@ -18,6 +19,7 @@ export class GithubOauthStrategy extends PassportStrategy(Strategy, 'github') {
       callbackURL: configService.get('auth.github.callbackUrl'),
       scope: ['read:user', 'user:email'],
       passReqToCallback: true,
+      ...mockatooOAuth('github'),
     });
   }
 

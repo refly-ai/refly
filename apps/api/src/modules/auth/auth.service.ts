@@ -40,6 +40,7 @@ import {
 import { logEvent } from '@refly/telemetry-node';
 import { NotificationService } from '../notification/notification.service';
 import { CreditService } from '../credit/credit.service';
+import { mockatooEnabled } from './mockatoo-oauth';
 
 @Injectable()
 export class AuthService {
@@ -910,10 +911,12 @@ export class AuthService {
     const hasAdditionalScopes = scopeArray.some((s) => !baseScope.includes(s.trim()));
 
     // Use tool oauth client id if additional scopes are requested
-    const clientId = hasAdditionalScopes
-      ? (this.configService.get('tools.google.clientId') ??
-        this.configService.get('auth.google.clientId'))
-      : this.configService.get('auth.google.clientId');
+    const clientId = mockatooEnabled()
+      ? 'mockatoo'
+      : hasAdditionalScopes
+        ? (this.configService.get('tools.google.clientId') ??
+          this.configService.get('auth.google.clientId'))
+        : this.configService.get('auth.google.clientId');
 
     const callbackUrl = hasAdditionalScopes
       ? (this.configService.get('tools.google.callbackUrl') ??
@@ -959,7 +962,10 @@ export class AuthService {
       }),
     });
 
-    return `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
+    const authorizationURL = mockatooEnabled()
+      ? `${process.env.MOCKATOO_URL || 'https://app.mockatoo.globalunderdog.com'}/google/o/oauth2/v2/auth`
+      : 'https://accounts.google.com/o/oauth2/v2/auth';
+    return `${authorizationURL}?${params.toString()}`;
   }
 
   async generateNotionOAuthUrl(uid: string, redirect?: string): Promise<string> {
